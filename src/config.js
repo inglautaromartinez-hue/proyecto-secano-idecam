@@ -23,14 +23,14 @@ export const WFS_LAYER_GROUPS = [
 ];
 
 export const PROJECT_STATS = Object.freeze({
-  total: 500,
-  validada: 205,
-  revision: 295,
-  supletorio: 205,
-  titulo: 257,
-  sinDato: 38,
-  superficieHa: 1762785.82,
-  avancePct: 41
+  total: 628,
+  validada: 230,
+  revision: 398,
+  supletorio: 222,
+  titulo: 406,
+  sinDato: 0,
+  superficieHa: 1908934.00,
+  avancePct: 36.6
 });
 
 export const DEPARTMENT_NAMES = Object.freeze({
