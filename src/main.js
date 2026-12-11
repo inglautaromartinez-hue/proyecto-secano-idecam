@@ -2,7 +2,6 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { COLORS } from "./config.js";
 import { conditionClass } from "./condition-theme.js";
-import { loadVerifiedParcels } from "./services/wfs.js";
 import { loadAllParcels } from "./services/all-parcels.js";
 import "./styles.css";
 
@@ -15,7 +14,7 @@ app.innerHTML = [
   '    <svg id="parcel-outline-overlay" class="parcel-outline-overlay" aria-label="Límites de parcelas al acercar el mapa"></svg>',
   '    <div class="top-brand">',
   '      <div class="cam-brand-lockup"><a class="cam-symbol" href="https://www.agrimensuramza.com/" target="_blank" rel="noopener noreferrer" aria-label="Colegio de Agrimensura de Mendoza · sitio oficial" title="Colegio de Agrimensura de Mendoza"><img src="/cam-emblem.svg" alt="Isotipo CAM" width="42" height="42"></a><div class="cam-brand-text"><span class="brand-kicker">IDECAM · Colegio de Agrimensura de Mendoza</span><h1>Proyecto Secano</h1></div></div>',
-  '      <span class="live-pill"><i></i> 500 parcelas relevadas</span>',
+  '      <span class="live-pill"><i></i> <span id="catalog-count">Cargando parcelas…</span></span>',
   '    </div>',
   '    <div class="map-tools">',
   '      <button id="basemap-toggle" type="button">Satélite</button>',
@@ -35,13 +34,13 @@ app.innerHTML = [
   '      <p>Cartografía parcelaria y cobertura territorial del secano mendocino.</p>',
   '    </section>',
   '    <section class="progress-card">',
-  '      <div class="progress-head"><div><span>Parcelas relevadas</span><strong id="dashboard-count">500</strong></div><small id="dashboard-scope">Cobertura total del proyecto</small></div>',
-  '      <div class="progress-grid two-stat"><div><strong id="stat-supletorio">207</strong><span>Supletorias</span></div><div><strong id="stat-titulo">293</strong><span>Con título</span></div></div>',
+  '      <div class="progress-head"><div><span>Parcelas relevadas</span><strong id="dashboard-count">—</strong></div><small id="dashboard-scope">Cobertura total del proyecto</small></div>',
+  '      <div class="progress-grid two-stat"><div><strong id="stat-supletorio">—</strong><span>Supletorias</span></div><div><strong id="stat-titulo">—</strong><span>Con título</span></div></div>',
   '    </section>',
     '    <section class="condition-chart" aria-label="Condición de parcelas filtradas">',
-  '      <div class="section-title"><span>Condición parcelaria</span><small id="chart-subtitle">500 parcelas</small></div>',
-  '      <div class="chart-body"><div id="condition-donut" class="donut" role="img" aria-label="Condiciones de las parcelas visibles"><span><strong id="donut-total">500</strong><small>parcelas</small></span></div>',
-  '        <div class="chart-labels"><div><i class="chart-dot supletorio"></i><span>Supletorio</span><b id="chart-supletorio">207</b></div><div><i class="chart-dot titulo"></i><span>Con título</span><b id="chart-titulo">293</b></div></div></div>',
+  '      <div class="section-title"><span>Condición parcelaria</span><small id="chart-subtitle">—</small></div>',
+  '      <div class="chart-body"><div id="condition-donut" class="donut" role="img" aria-label="Condiciones de las parcelas visibles"><span><strong id="donut-total">—</strong><small>parcelas</small></span></div>',
+  '        <div class="chart-labels"><div><i class="chart-dot supletorio"></i><span>Supletorio</span><b id="chart-supletorio">—</b></div><div><i class="chart-dot titulo"></i><span>Con título</span><b id="chart-titulo">—</b></div></div></div>',
   '    </section>',
   '    <section class="monthly-card institutional-area area-card" aria-label="Superficie cartografiada del secano">',
   '      <div class="area-card-header">',
@@ -52,7 +51,7 @@ app.innerHTML = [
   '      <p class="monthly-subtitle">Superficie geométrica de las parcelas relevadas que cumplen los filtros seleccionados.</p>',
   '      <div class="area-share-head"><span>Participación en superficie relevada</span><strong id="area-share">100%</strong></div>',
   '      <div class="area-share-track" role="presentation"><span id="area-share-bar" style="width:100%"></span></div>',
-  '      <div class="coverage-row"><span id="area-count">500 parcelas con superficie</span><b id="area-location">Cobertura territorial</b></div>',
+  '      <div class="coverage-row"><span id="area-count">—</span><b id="area-location">Cobertura territorial</b></div>',
   '    </section>',
 '    <section class="search-section">',
   '      <label for="parcel-search">Buscar parcela o plano</label>',
@@ -135,9 +134,12 @@ async function loadData() {
     buildDepartmentFilters();
     applyFilters();
     fitAll();
-    status.textContent="Cartografía del Proyecto Secano · 500 parcelas relevadas";
+    const countLabel = result.count.toLocaleString("es-AR") + " parcelas relevadas";
+    document.querySelector("#catalog-count").textContent = countLabel;
+    status.textContent = "Cartografía del Proyecto Secano · " + countLabel;
   } catch (error) {
-    console.error("Carga Secano 500",error);
+    console.error("Carga del parcelario Secano",error);
+    document.querySelector("#catalog-count").textContent = "Cartografía no disponible";
     status.textContent="No se pudo cargar el parcelario completo; reintentá actualizando la página.";
   }
 }
