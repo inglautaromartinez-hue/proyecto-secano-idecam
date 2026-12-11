@@ -45,7 +45,7 @@ app.innerHTML = [
   '    </section>',
   '    <section class="monthly-card institutional-area area-card" aria-label="Superficie cartografiada del secano">',
   '      <div class="area-card-header">',
-  '        <div class="area-card-heading"><span class="area-card-symbol" aria-hidden="true">↗</span><div><span class="area-card-kicker">COBERTURA TERRITORIAL</span><h3>Superficie secano dibujada</h3></div></div>',
+  '        <div class="area-card-heading"><span class="area-card-symbol" aria-hidden="true">↗</span><div><span class="area-card-kicker">COBERTURA TERRITORIAL</span><h3>Superficie digitalizada del secano</h3></div></div>',
   '        <span class="area-card-unit">HECTÁREAS</span>',
   '      </div>',
   '      <div class="area-card-value"><strong class="monthly-total" id="dashboard-area" aria-live="polite">—</strong><span class="area-card-value-unit">ha</span></div>',
