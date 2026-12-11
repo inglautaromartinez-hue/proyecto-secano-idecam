@@ -1,5 +1,6 @@
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { COLORS } from "./config.js";
 import { conditionClass } from "./condition-theme.js";
 import { loadAllParcels } from "./services/all-parcels.js";
@@ -81,6 +82,7 @@ app.innerHTML = [
   '</main>'
 ].join("");
 
+maplibregl.setWorkerUrl(new URL(workerUrl, document.baseURI).href);
 const map = new maplibregl.Map({
   container: "map",
   center: [-68.95, -35.2],
